@@ -1,0 +1,13 @@
+{
+  "name": "hivewise-starter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Starter web app for Hivewise, the Kharis Dev School practice company.",
+  "scripts": {
+    "test": "playwright test",
+    "serve": "npx -y http-server@14.1.1 -p 3917 -c-1 ."
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1"
+  }
+}

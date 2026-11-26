@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hive overview mock-up</title>
+<style>
+  :root {
+    --bg: #faf7f0; --card: #ffffff; --ink: #24211c; --muted: #6f685c; --line: #e8e1d3;
+    --honey: #e0a526; --honey-soft: #fbefd2; --green: #2f7d4f; --green-soft: #e1f1e7;
+    --red: #b5432f; --red-soft: #f8e1dc; --grey-soft: #ecebe8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.4 -apple-system, "Segoe UI", system-ui, sans-serif; width: 1200px; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 18px 40px; background: var(--card); border-bottom: 1px solid var(--line); }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; }
+  .hex { width: 26px; height: 30px; background: var(--honey); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+  nav { display: flex; gap: 26px; color: var(--muted); }
+  nav b { color: var(--ink); border-bottom: 2px solid var(--honey); padding-bottom: 4px; }
+  main { padding: 30px 40px 40px; }
+  .top { display: flex; align-items: end; justify-content: space-between; margin-bottom: 20px; }
+  h1 { margin: 0 0 4px; font-size: 26px; }
+  .sub { color: var(--muted); }
+  .filters { display: flex; gap: 8px; }
+  .pill { padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--muted); }
+  .pill.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .stat .n { font-size: 24px; font-weight: 700; }
+  .stat .l { color: var(--muted); font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .hive { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .row { display: flex; justify-content: space-between; align-items: start; }
+  .name { font-weight: 650; font-size: 17px; }
+  .meta { color: var(--muted); font-size: 13px; }
+  .chip { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .ok { background: var(--green-soft); color: var(--green); }
+  .ready { background: var(--honey-soft); color: #8a5d00; }
+  .warn { background: var(--red-soft); color: var(--red); }
+  .quiet { background: var(--grey-soft); color: var(--muted); }
+  .weight { display: flex; align-items: end; justify-content: space-between; margin: 14px 0 10px; }
+  .kg { font-size: 30px; font-weight: 700; }
+  .kg small { font-size: 15px; color: var(--muted); font-weight: 500; }
+  .delta { font-size: 13px; color: var(--muted); }
+  svg { display: block; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); margin-top: 12px; padding-top: 10px; font-size: 13px; color: var(--muted); }
+  .facts b { display: block; color: var(--ink); font-size: 15px; }
+  .note { margin-top: 22px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><div class="hex"></div>Hivewise</div>
+  <nav><b>Hives</b><span>Alerts</span><span>Apiaries</span><span>Account</span></nav>
+</header>
+<main>
+  <div class="top">
+    <div>
+      <h1>Your hives</h1>
+      <div class="sub">Long Ashton apiary · last reading 13:15 today</div>
+    </div>
+    <div class="filters"><span class="pill on">All 6</span><span class="pill">Needs a look 2</span><span class="pill">Honey's ready 1</span></div>
+  </div>
+
+  <div class="summary">
+    <div class="stat"><div class="n">5</div><div class="l">hives reporting</div></div>
+    <div class="stat"><div class="n">1</div><div class="l">possible swarm</div></div>
+    <div class="stat"><div class="n">1</div><div class="l">honey's ready</div></div>
+    <div class="stat"><div class="n">1</div><div class="l">sensor quiet</div></div>
+  </div>
+
+  <div class="grid">
+    <div class="hive">
+      <div class="row"><div><div class="name">Primrose</div><div class="meta">H01 · Long Ashton</div></div><span class="chip ready">Honey's ready</span></div>
+      <div class="weight"><div class="kg">53.4 <small>kg</small></div><div class="delta">+6.1 kg this week</div></div>
+      <svg width="100%" height="44" viewBox="0 0 300 44" preserveAspectRatio="none"><polyline fill="none" stroke="#e0a526" stroke-width="2.5" points="0,38 25,36 50,37 75,33 100,31 125,32 150,27 175,24 200,25 225,18 250,14 275,12 300,8"/></svg>
+      <div class="facts"><div>Brood<b>34.6 °C</b></div><div>Outside<b>18.8 °C</b></div><div>Battery<b>3.88 V</b></div></div>
+    </div>
+    <div class="hive">
+      <div class="row"><div><div class="name">Damson</div><div class="meta">H02 · Long Ashton</div></div><span class="chip ok">All well</span></div>
+      <div class="weight"><div class="kg">41.9 <small>kg</small></div><div class="delta">+2.4 kg this week</div></div>
+      <svg width="100%" height="44" viewBox="0 0 300 44" preserveAspectRatio="none"><polyline fill="none" stroke="#e0a526" stroke-width="2.5" points="0,34 25,33 50,34 75,31 100,30 125,31 150,28 175,27 200,28 225,25 250,24 275,23 300,22"/></svg>
+      <div class="facts"><div>Brood<b>34.5 °C</b></div><div>Outside<b>18.6 °C</b></div><div>Battery<b>3.91 V</b></div></div>
+    </div>
+    <div class="hive">
+      <div class="row"><div><div class="name">Old Faithful</div><div class="meta">H03 · Long Ashton</div></div><span class="chip warn">Possible swarm</span></div>
+      <div class="weight"><div class="kg">23.5 <small>kg</small></div><div class="delta">−2.5 kg at 12:15</div></div>
+      <svg width="100%" height="44" viewBox="0 0 300 44" preserveAspectRatio="none"><polyline fill="none" stroke="#b5432f" stroke-width="2.5" points="0,24 25,23 50,22 75,21 100,20 125,19 150,18 175,17 200,16 225,15 250,14 260,34 275,35 300,35"/></svg>
+      <div class="facts"><div>Brood<b>34.4 °C</b></div><div>Outside<b>18.9 °C</b></div><div>Battery<b>3.92 V</b></div></div>
+    </div>
+    <div class="hive">
+      <div class="row"><div><div class="name">Number Four</div><div class="meta">H04 · Long Ashton</div></div><span class="chip ok">All well</span></div>
+      <div class="weight"><div class="kg">36.2 <small>kg</small></div><div class="delta">+1.8 kg this week</div></div>
+      <svg width="100%" height="44" viewBox="0 0 300 44" preserveAspectRatio="none"><polyline fill="none" stroke="#e0a526" stroke-width="2.5" points="0,32 25,33 50,31 75,31 100,30 125,29 150,30 175,28 200,27 225,27 250,26 275,25 300,25"/></svg>
+      <div class="facts"><div>Brood<b>34.7 °C</b></div><div>Outside<b>18.7 °C</b></div><div>Battery<b>3.79 V</b></div></div>
+    </div>
+    <div class="hive">
+      <div class="row"><div><div class="name">Blue Roof</div><div class="meta">H05 · Long Ashton</div></div><span class="chip ok">All well</span></div>
+      <div class="weight"><div class="kg">39.0 <small>kg</small></div><div class="delta">+2.9 kg this week</div></div>
+      <svg width="100%" height="44" viewBox="0 0 300 44" preserveAspectRatio="none"><polyline fill="none" stroke="#e0a526" stroke-width="2.5" points="0,35 25,34 50,33 75,33 100,30 125,30 150,28 175,26 200,27 225,24 250,23 275,22 300,20"/></svg>
+      <div class="facts"><div>Brood<b>34.6 °C</b></div><div>Outside<b>18.8 °C</b></div><div>Battery<b>3.95 V</b></div></div>
+    </div>
+    <div class="hive">
+      <div class="row"><div><div class="name">Medlar</div><div class="meta">H06 · Long Ashton</div></div><span class="chip quiet">Sensor quiet since 09:30</span></div>
+      <div class="weight"><div class="kg">31.7 <small>kg</small></div><div class="delta">+1.1 kg this week</div></div>
+      <svg width="100%" height="44" viewBox="0 0 300 44" preserveAspectRatio="none"><polyline fill="none" stroke="#e0a526" stroke-width="2.5" points="0,30 25,31 50,30 75,29 100,30 125,28 150,28 175,27 200,28 225,27 250,26 275,26 300,25"/></svg>
+      <div class="facts"><div>Brood<b>34.5 °C</b></div><div>Outside<b>18.5 °C</b></div><div>Battery<b>3.84 V</b></div></div>
+    </div>
+  </div>
+  <p class="note">Mock-up. Each card: hive name, id and nearest town (never an exact location), status, weight now with the last 7 days, brood and outside temperature, battery. On a phone the cards stack in one column.</p>
+</main>
+</body>
+</html>
